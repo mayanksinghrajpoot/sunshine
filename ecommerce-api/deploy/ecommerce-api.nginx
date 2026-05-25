@@ -1,0 +1,19 @@
+server {
+    listen 80;
+    server_name api.example.com; # Replace with your actual domain or IP
+
+    location / {
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        
+        # Point to the Gunicorn socket
+        proxy_pass http://unix:/var/www/ecommerce-api/ecommerce.sock;
+    }
+
+    # Optional: Serve static files if added later
+    # location /static/ {
+    #     alias /var/www/ecommerce-api/static/;
+    # }
+}

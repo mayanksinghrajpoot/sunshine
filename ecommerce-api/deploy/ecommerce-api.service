@@ -1,0 +1,15 @@
+[Unit]
+Description=Gunicorn daemon for E-Commerce API
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/var/www/ecommerce-api
+Environment="PATH=/var/www/ecommerce-api/venv/bin"
+EnvironmentFile=/var/www/ecommerce-api/.env
+ExecStart=/var/www/ecommerce-api/venv/bin/gunicorn -w 4 -k uvicorn.workers.UvicornWorker app.main:app --bind unix:/var/www/ecommerce-api/ecommerce.sock
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

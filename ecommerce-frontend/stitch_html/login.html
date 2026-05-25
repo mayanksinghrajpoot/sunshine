@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - E-commerce Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#b4c5ff",
+                      "surface-variant": "#e0e3e5",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "secondary": "#505f76",
+                      "on-error-container": "#93000a",
+                      "on-surface-variant": "#434655",
+                      "tertiary-fixed": "#ffdbcd",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "tertiary": "#943700",
+                      "surface-bright": "#f7f9fb",
+                      "background": "#f7f9fb",
+                      "on-secondary-container": "#54647a",
+                      "on-primary-container": "#eeefff",
+                      "outline": "#737686",
+                      "surface-container-lowest": "#ffffff",
+                      "surface": "#f7f9fb",
+                      "surface-dim": "#d8dadc",
+                      "secondary-container": "#d0e1fb",
+                      "on-tertiary-fixed": "#360f00",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#c3c6d7",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#ffede6",
+                      "on-primary": "#ffffff",
+                      "surface-container-low": "#f2f4f6",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface-tint": "#0053db",
+                      "surface-container": "#eceef0",
+                      "on-background": "#191c1e",
+                      "on-secondary-fixed": "#0b1c30",
+                      "on-surface": "#191c1e",
+                      "inverse-surface": "#2d3133",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "on-tertiary": "#ffffff",
+                      "primary": "#004ac6",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#e6e8ea",
+                      "secondary-fixed": "#d3e4fe",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-primary-fixed": "#00174b",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#2563eb",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "inverse-primary": "#b4c5ff",
+                      "tertiary-container": "#bc4800",
+                      "primary-fixed": "#dbe1ff",
+                      "secondary-fixed-dim": "#b7c8e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "margin-mobile": "16px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "base": "4px",
+                      "lg": "24px",
+                      "gutter": "24px",
+                      "md": "16px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Inter"
+                      ],
+                      "headline-xl-mobile": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-xl": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-xl-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "34px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+      </style>
+</head>
+<body class="bg-[#f3f4f6] min-h-screen flex items-center justify-center p-md md:p-margin-desktop text-on-surface antialiased">
+<!-- Canvas -->
+<main class="w-full max-w-[400px]">
+<!-- Login Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-xl flex flex-col items-center">
+<!-- Logo -->
+<img alt="AdminStore Logo" class="w-16 h-16 object-contain mb-lg rounded-DEFAULT" src="data:image/png;base64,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"/>
+<!-- Header -->
+<div class="text-center w-full mb-xl">
+<h1 class="font-headline-lg text-headline-lg md:hidden">Sign in</h1>
+<h1 class="font-headline-xl text-headline-xl hidden md:block">Sign in</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-sm">to access AdminPanel</p>
+</div>
+<!-- Form -->
+<form class="w-full flex flex-col gap-lg" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="email">Email</label>
+<input class="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors" id="email" name="email" placeholder="admin@store.com" required="" type="email"/>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="password">Password</label>
+<input class="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+<!-- Actions -->
+<div class="flex flex-col items-center gap-md mt-sm">
+<button class="w-full bg-primary-container text-on-primary py-sm px-md rounded-DEFAULT font-label-md text-label-md hover:opacity-90 active:opacity-100 active:scale-[0.98] transition-all flex items-center justify-center gap-sm" type="submit">
+                        Sign in
+                    </button>
+<a class="font-label-sm text-label-sm text-primary hover:text-on-primary-fixed-variant transition-colors" href="#">
+                        Forgot password?
+                    </a>
+</div>
+</form>
+</div>
+<!-- Footer Footer -->
+<div class="mt-lg text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 AdminStore. All rights reserved.</p>
+</div>
+</main>
+</body></html>
