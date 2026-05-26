@@ -12,11 +12,11 @@ export default function Login() {
     e.preventDefault();
     setError(null);
     try {
-      const response = await axios.post('http://127.0.0.1:8000/auth/login', {
+      const response = await axios.post('http://51.21.198.228/auth/login', {
         email: email,
         password: password
       });
-      
+
       localStorage.setItem('token', response.data.access_token);
       navigate('/products');
     } catch (err) {
@@ -37,17 +37,17 @@ export default function Login() {
       <main className="w-full max-w-[400px]">
         {/* Login Card */}
         <div className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-xl flex flex-col items-center">
-          
+
           {/* Header */}
           <div className="text-center w-full mb-xl mt-lg">
             <h1 className="font-headline-lg text-headline-lg md:hidden">Sign in</h1>
             <h1 className="font-headline-xl text-headline-xl hidden md:block">Sign in</h1>
             <p className="font-body-sm text-body-sm text-on-surface-variant mt-sm">to access AdminPanel</p>
           </div>
-          
+
           {/* Form */}
           <form className="w-full flex flex-col gap-lg" onSubmit={handleLogin}>
-            
+
             {error && (
               <div className="bg-error-container text-on-error-container p-sm rounded-DEFAULT text-body-sm text-center">
                 {error}
@@ -57,37 +57,37 @@ export default function Login() {
             {/* Email Field */}
             <div className="flex flex-col gap-xs">
               <label className="font-label-md text-label-md text-on-surface" htmlFor="email">Email</label>
-              <input 
-                className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors" 
-                id="email" 
-                name="email" 
-                placeholder="admin@store.com" 
-                required 
+              <input
+                className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors"
+                id="email"
+                name="email"
+                placeholder="admin@store.com"
+                required
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
-            
+
             {/* Password Field */}
             <div className="flex flex-col gap-xs">
               <label className="font-label-md text-label-md text-on-surface" htmlFor="password">Password</label>
-              <input 
-                className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors" 
-                id="password" 
-                name="password" 
-                placeholder="••••••••" 
-                required 
+              <input
+                className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors"
+                id="password"
+                name="password"
+                placeholder="••••••••"
+                required
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
-            
+
             {/* Actions */}
             <div className="flex flex-col items-center gap-md mt-sm">
-              <button 
-                className="w-full bg-primary-container text-on-primary py-sm px-md rounded-DEFAULT font-label-md text-label-md hover:opacity-90 active:opacity-100 active:scale-[0.98] transition-all flex items-center justify-center gap-sm cursor-pointer" 
+              <button
+                className="w-full bg-primary-container text-on-primary py-sm px-md rounded-DEFAULT font-label-md text-label-md hover:opacity-90 active:opacity-100 active:scale-[0.98] transition-all flex items-center justify-center gap-sm cursor-pointer"
                 type="submit"
               >
                 Sign in
@@ -103,7 +103,7 @@ export default function Login() {
             </div>
           </form>
         </div>
-        
+
         {/* Footer */}
         <div className="mt-lg text-center">
           <p className="font-body-sm text-body-sm text-on-surface-variant">© 2024 AdminStore. All rights reserved.</p>

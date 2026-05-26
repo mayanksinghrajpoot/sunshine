@@ -1,0 +1,128 @@
+System overview
+The stack is FastAPI (ASGI) + SQLAlchemy ORM + SQLite, deployed on an AWS EC2 instance behind Nginx as a reverse proxy. The diagram above shows the full request lifecycle from client to database.
+
+Phase 1 — project structure
+Before writing any code, set up this folder layout in Antigravity:
+ecommerce-api/
+├── app/
+│   ├── main.py              # FastAPI app init
+│   ├── database.py          # SQLAlchemy engine + session
+│   ├── models/
+│   │   ├── user.py
+│   │   ├── product.py
+│   │   └── order.py
+│   ├── schemas/             # Pydantic request/response models
+│   │   ├── user.py
+│   │   ├── product.py
+│   │   └── order.py
+│   ├── routers/
+│   │   ├── auth.py
+│   │   ├── users.py
+│   │   ├── products.py
+│   │   └── orders.py
+│   ├── services/            # Business logic layer
+│   │   ├── auth_service.py
+│   │   └── order_service.py
+│   ├── middleware/
+│   │   └── auth_middleware.py
+│   └── utils/
+│       └── security.py      # password hashing, JWT helpers
+├── data/
+│   └── ecommerce.db
+├── .env
+├── requirements.txt
+└── alembic/                 # migrations
+
+Phase 2 — step-by-step Antigravity prompts
+Use these prompts in order, one at a time.
+
+Step 1 — database setup
+
+"Create a FastAPI project with SQLAlchemy and SQLite. In app/database.py, set up a SQLAlchemy engine using sqlite:///./data/ecommerce.db. Create a SessionLocal factory and a Base declarative base. Write a get_db() dependency that yields a session and closes it after each request. Use check_same_thread=False for SQLite compatibility."
+
+
+Step 2 — models
+
+"In app/models/user.py, create a SQLAlchemy User model with columns: id (integer primary key), email (unique string), hashed_password (string), is_active (boolean default True), is_admin (boolean default False), created_at (datetime default now).
+In app/models/product.py, create a Product model with: id, name, description, price (float), stock (integer), category (string), created_at.
+In app/models/order.py, create an Order model and an OrderItem association model. Order has: id, user_id (FK to users), status (enum: pending/confirmed/shipped/delivered/cancelled), total_amount (float), created_at. OrderItem has: id, order_id (FK), product_id (FK), quantity, unit_price."
+
+
+Step 3 — Pydantic schemas
+
+"Create Pydantic v2 schemas for all three models in app/schemas/. For each model, create three schemas: a Base schema with shared fields, a Create schema for POST requests (inherits Base, includes password for users), and a Response schema for API responses (inherits Base, includes id and created_at, set model_config = ConfigDict(from_attributes=True)). For User, never include hashed_password in the response schema. For Order, include a nested list of OrderItem response schemas."
+
+
+Step 4 — security utilities
+
+"In app/utils/security.py, implement: (1) hash_password(password: str) -> str using passlib with bcrypt scheme; (2) verify_password(plain, hashed) -> bool; (3) create_access_token(data: dict, expires_delta: timedelta) -> str using python-jose JWT with HS256 algorithm, reading SECRET_KEY from environment; (4) decode_access_token(token: str) -> dict that raises HTTPException 401 on invalid or expired tokens. Store SECRET_KEY, ALGORITHM=HS256, and ACCESS_TOKEN_EXPIRE_MINUTES=30 in .env and load with python-dotenv."
+
+
+Step 5 — auth router
+
+"In app/routers/auth.py, create two endpoints:
+
+POST /auth/register — accepts UserCreate schema, checks email uniqueness (raise 400 if duplicate), hashes password, saves to DB, returns UserResponse
+POST /auth/login — accepts OAuth2 username (email) and password form fields, verifies credentials, returns {access_token, token_type: 'bearer'}
+
+Add a get_current_user(token, db) dependency that decodes the JWT, fetches the user from DB, and raises 401 if not found or inactive. Add a get_current_admin(current_user) dependency that raises 403 if is_admin is False."
+
+
+Step 6 — products router
+
+"In app/routers/products.py, implement full CRUD:
+
+GET /products — list all products with optional query params: category, min_price, max_price, skip=0, limit=20
+GET /products/{id} — get one product, raise 404 if missing
+POST /products — create product, requires admin auth
+PUT /products/{id} — update product, requires admin auth
+DELETE /products/{id} — delete product, requires admin auth
+
+Use SQLAlchemy filters for query params. Return ProductResponse schema for all endpoints."
+
+
+Step 7 — orders router
+
+"In app/routers/orders.py, implement:
+
+POST /orders — requires auth; accepts a list of {product_id, quantity} items; validate each product exists and has sufficient stock; calculate unit_price from current product price; deduct stock atomically in the same DB transaction; create Order and OrderItems; return OrderResponse with nested items
+GET /orders — return current user's orders only
+GET /orders/{id} — return single order (must belong to current user, else 403)
+PUT /orders/{id}/status — admin only; accepts new status string; validates transition logic (e.g. cannot go from delivered back to pending)
+
+Wrap stock deduction and order creation in a single db.begin() block so it rolls back on error."
+
+
+Step 8 — main app and middleware
+
+"In app/main.py:
+
+Create the FastAPI app with title='E-Commerce API', version='1.0.0'
+Add CORSMiddleware allowing all origins in dev
+Add SlowAPIMiddleware with a rate limit of 100 requests/minute per IP using slowapi
+Include all four routers with prefix /api/v1
+On startup, call Base.metadata.create_all(bind=engine) to auto-create tables
+Add a health check endpoint GET /health returning {status: ok, version: 1.0.0}"
+
+
+
+Step 9 — requirements and local run
+
+"Generate a requirements.txt with exact pinned versions for: fastapi, uvicorn[standard], sqlalchemy, alembic, pydantic[email], python-jose[cryptography], passlib[bcrypt], python-dotenv, slowapi. Then write the command to run the app locally: uvicorn app.main:app --reload --host 0.0.0.0 --port 8000."
+
+
+Phase 3 — AWS EC2 deployment prompts (for Antigravity)
+Step 10 — EC2 setup script
+
+"Write a bash script setup_ec2.sh that: updates apt packages, installs Python 3.11 and pip, installs nginx, clones the project repo, creates a virtualenv, installs requirements, creates /etc/systemd/system/ecommerce-api.service with ExecStart pointing to uvicorn, enables and starts the service, and reloads nginx."
+
+
+Step 11 — Nginx config
+
+"Write an Nginx config file for /etc/nginx/sites-available/ecommerce-api that: listens on port 80, sets server_name to the EC2 public IP, proxies all requests to http://51.21.198.228, sets proper proxy_set_header for Host, X-Real-IP, and X-Forwarded-For, and disables buffering for streaming responses."
+
+Key decisions explained
+SQLite over PostgreSQL — good for single EC2 deployment. If you scale horizontally later, swap the DATABASE_URL in .env to a PostgreSQL RDS string; SQLAlchemy handles the rest with zero code changes.
+Alembic migrations — even though create_all is fine for dev, run alembic init and generate migrations before deploying so schema changes are tracked and reversible.
+Systemd over Docker — simpler for a single EC2 instance. The service auto-restarts on crash and starts on boot with no extra tooling.
+JWT in headers — clients send Authorization: Bearer <token> on every protected request. The get_current_user dependency handles verification globally.

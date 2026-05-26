@@ -15,7 +15,7 @@ export default function Settings() {
   const fetchProfile = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://127.0.0.1:8000/users/me', {
+      const res = await axios.get('http://51.21.198.228/users/me', {
         headers: { Authorization: `Bearer ${token}` }
       });
       setProfile({ full_name: res.data.full_name || '', email: res.data.email || '' });
@@ -30,10 +30,10 @@ export default function Settings() {
     e.preventDefault();
     setSaving(true);
     setMessage({ type: '', text: '' });
-    
+
     try {
       const token = localStorage.getItem('token');
-      await axios.put('http://127.0.0.1:8000/users/me', profile, {
+      await axios.put('http://51.21.198.228/users/me', profile, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setMessage({ type: 'success', text: 'Profile updated successfully!' });
@@ -41,8 +41,8 @@ export default function Settings() {
     } catch (err) {
       let errText = 'Failed to update profile';
       if (err.response?.data?.detail) {
-        errText = typeof err.response.data.detail === 'string' 
-          ? err.response.data.detail 
+        errText = typeof err.response.data.detail === 'string'
+          ? err.response.data.detail
           : err.response.data.detail[0]?.msg;
       }
       setMessage({ type: 'error', text: errText });
@@ -71,31 +71,31 @@ export default function Settings() {
 
               <div className="flex flex-col gap-xs">
                 <label className="font-label-md text-label-md text-on-surface" htmlFor="full_name">Full Name</label>
-                <input 
-                  className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors" 
-                  id="full_name" 
+                <input
+                  className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors"
+                  id="full_name"
                   type="text"
                   value={profile.full_name}
-                  onChange={(e) => setProfile({...profile, full_name: e.target.value})}
+                  onChange={(e) => setProfile({ ...profile, full_name: e.target.value })}
                 />
               </div>
 
               <div className="flex flex-col gap-xs">
                 <label className="font-label-md text-label-md text-on-surface" htmlFor="email">Email Address</label>
-                <input 
-                  className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors" 
-                  id="email" 
+                <input
+                  className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors"
+                  id="email"
                   type="email"
                   required
                   value={profile.email}
-                  onChange={(e) => setProfile({...profile, email: e.target.value})}
+                  onChange={(e) => setProfile({ ...profile, email: e.target.value })}
                 />
               </div>
-              
+
               <div className="flex justify-end mt-md">
-                <button 
+                <button
                   disabled={saving}
-                  className="bg-primary text-on-primary py-2 px-6 rounded-DEFAULT font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all disabled:opacity-50" 
+                  className="bg-primary text-on-primary py-2 px-6 rounded-DEFAULT font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all disabled:opacity-50"
                   type="submit"
                 >
                   {saving ? 'Saving...' : 'Save Changes'}

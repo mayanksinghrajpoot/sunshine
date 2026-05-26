@@ -15,7 +15,7 @@ export default function Products() {
   const fetchProducts = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://127.0.0.1:8000/products/?limit=100', {
+      const res = await axios.get('http://51.21.198.228/products/?limit=100', {
         headers: { Authorization: `Bearer ${token}` }
       });
       setProducts(res.data.products);
@@ -30,7 +30,7 @@ export default function Products() {
     if (!window.confirm('Are you sure you want to delete this product?')) return;
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`http://127.0.0.1:8000/products/${id}`, {
+      await axios.delete(`http://51.21.198.228/products/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchProducts();
@@ -48,7 +48,7 @@ export default function Products() {
             <h2 className="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface mb-xs">Products</h2>
             <p className="font-body-md text-body-md text-on-surface-variant">Manage your inventory, pricing, and availability.</p>
           </div>
-          <Link 
+          <Link
             to="/products/new"
             className="flex items-center gap-xs bg-primary-container text-on-primary hover:bg-primary transition-colors py-2 px-4 rounded-lg font-label-md text-label-md shadow-sm"
           >
@@ -63,7 +63,7 @@ export default function Products() {
             {/* Search */}
             <div className="relative w-full sm:w-64">
               <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
-              <input className="w-full pl-10 pr-3 py-2 bg-surface border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary font-body-sm text-body-sm text-on-surface transition-all" placeholder="Search products..." type="text"/>
+              <input className="w-full pl-10 pr-3 py-2 bg-surface border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary font-body-sm text-body-sm text-on-surface transition-all" placeholder="Search products..." type="text" />
             </div>
           </div>
           <div className="flex items-center gap-sm text-on-surface-variant font-body-sm text-body-sm self-start md:self-auto">
@@ -94,7 +94,7 @@ export default function Products() {
                 {!loading && !error && products.length === 0 && (
                   <tr><td colSpan="5" className="text-center py-8">No products found.</td></tr>
                 )}
-                
+
                 {products.map(product => (
                   <tr key={product.id} className="hover:bg-surface-container-lowest/50 transition-colors group">
                     <td className="py-3 px-4 text-on-surface-variant">#{product.id}</td>

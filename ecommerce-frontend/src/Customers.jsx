@@ -14,7 +14,7 @@ export default function Customers() {
   const fetchCustomers = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://127.0.0.1:8000/users/?limit=100', {
+      const res = await axios.get('http://51.21.198.228/users/?limit=100', {
         headers: { Authorization: `Bearer ${token}` }
       });
       setCustomers(res.data.users);
@@ -29,7 +29,7 @@ export default function Customers() {
     if (!window.confirm('Are you sure you want to delete this user?')) return;
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`http://127.0.0.1:8000/users/${id}`, {
+      await axios.delete(`http://51.21.198.228/users/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchCustomers();
@@ -66,7 +66,7 @@ export default function Customers() {
                 {!loading && !error && customers.length === 0 && (
                   <tr><td colSpan="5" className="text-center py-8">No customers found.</td></tr>
                 )}
-                
+
                 {customers.map(user => (
                   <tr key={user.id} className="hover:bg-surface-container-lowest/50 transition-colors group">
                     <td className="py-3 px-4 text-on-surface-variant">#{user.id}</td>

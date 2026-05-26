@@ -16,7 +16,7 @@ export default function ProductForm() {
     category: '',
     image_url: ''
   });
-  
+
   const [loading, setLoading] = useState(isEditing);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
@@ -30,7 +30,7 @@ export default function ProductForm() {
   const fetchProduct = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get(`http://127.0.0.1:8000/products/${id}`, {
+      const res = await axios.get(`http://51.21.198.228/products/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       // Handle null values
@@ -63,27 +63,27 @@ export default function ProductForm() {
     e.preventDefault();
     setSaving(true);
     setError(null);
-    
+
     try {
       const token = localStorage.getItem('token');
       const headers = { Authorization: `Bearer ${token}` };
-      
+
       const payload = { ...formData };
       if (!payload.image_url) delete payload.image_url;
       if (!payload.description) delete payload.description;
       if (!payload.category) delete payload.category;
 
       if (isEditing) {
-        await axios.put(`http://127.0.0.1:8000/products/${id}`, payload, { headers });
+        await axios.put(`http://51.21.198.228/products/${id}`, payload, { headers });
       } else {
-        await axios.post('http://127.0.0.1:8000/products/', payload, { headers });
+        await axios.post('http://51.21.198.228/products/', payload, { headers });
       }
       navigate('/products');
     } catch (err) {
       let errText = 'Failed to save product.';
       if (err.response?.data?.detail) {
-        errText = typeof err.response.data.detail === 'string' 
-          ? err.response.data.detail 
+        errText = typeof err.response.data.detail === 'string'
+          ? err.response.data.detail
           : err.response.data.detail[0]?.msg || errText;
       }
       setError(errText);
@@ -122,60 +122,60 @@ export default function ProductForm() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
                 <div className="flex flex-col gap-xs md:col-span-2">
                   <label className="font-label-md text-label-md text-on-surface" htmlFor="name">Product Name *</label>
-                  <input 
-                    className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors" 
+                  <input
+                    className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors"
                     id="name" name="name" type="text" required value={formData.name} onChange={handleChange}
                   />
                 </div>
 
                 <div className="flex flex-col gap-xs">
                   <label className="font-label-md text-label-md text-on-surface" htmlFor="price">Price ($) *</label>
-                  <input 
-                    className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors" 
+                  <input
+                    className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors"
                     id="price" name="price" type="number" step="0.01" min="0" required value={formData.price} onChange={handleChange}
                   />
                 </div>
 
                 <div className="flex flex-col gap-xs">
                   <label className="font-label-md text-label-md text-on-surface" htmlFor="stock">Stock Quantity *</label>
-                  <input 
-                    className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors" 
+                  <input
+                    className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors"
                     id="stock" name="stock" type="number" min="0" required value={formData.stock} onChange={handleChange}
                   />
                 </div>
 
                 <div className="flex flex-col gap-xs md:col-span-2">
                   <label className="font-label-md text-label-md text-on-surface" htmlFor="category">Category</label>
-                  <input 
-                    className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors" 
+                  <input
+                    className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors"
                     id="category" name="category" type="text" value={formData.category} onChange={handleChange} placeholder="e.g. Electronics"
                   />
                 </div>
-                
+
                 <div className="flex flex-col gap-xs md:col-span-2">
                   <label className="font-label-md text-label-md text-on-surface" htmlFor="image_url">Image URL</label>
-                  <input 
-                    className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors" 
+                  <input
+                    className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors"
                     id="image_url" name="image_url" type="url" value={formData.image_url} onChange={handleChange} placeholder="https://example.com/image.jpg"
                   />
                 </div>
 
                 <div className="flex flex-col gap-xs md:col-span-2">
                   <label className="font-label-md text-label-md text-on-surface" htmlFor="description">Description</label>
-                  <textarea 
-                    className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors min-h-[120px]" 
+                  <textarea
+                    className="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-colors min-h-[120px]"
                     id="description" name="description" value={formData.description} onChange={handleChange}
                   />
                 </div>
               </div>
-              
+
               <div className="flex justify-end gap-sm mt-md pt-md border-t border-outline-variant/30">
                 <Link to="/products" className="py-2 px-6 rounded-DEFAULT font-label-md text-label-md hover:bg-surface-container-high transition-colors text-on-surface">
                   Cancel
                 </Link>
-                <button 
+                <button
                   disabled={saving}
-                  className="bg-primary text-on-primary py-2 px-6 rounded-DEFAULT font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all disabled:opacity-50" 
+                  className="bg-primary text-on-primary py-2 px-6 rounded-DEFAULT font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all disabled:opacity-50"
                   type="submit"
                 >
                   {saving ? 'Saving...' : 'Save Product'}

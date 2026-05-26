@@ -6,7 +6,7 @@ export default function Orders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
+
   const [filter, setFilter] = useState('all');
 
   // Hardcoded KPIs for the design matching
@@ -24,7 +24,7 @@ export default function Orders() {
   const fetchOrders = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://127.0.0.1:8000/orders/?limit=100', {
+      const res = await axios.get('http://51.21.198.228/orders/?limit=100', {
         headers: { Authorization: `Bearer ${token}` }
       });
       setOrders(res.data.orders);
@@ -38,7 +38,7 @@ export default function Orders() {
   const updateStatus = async (id, newStatus) => {
     try {
       const token = localStorage.getItem('token');
-      await axios.patch(`http://127.0.0.1:8000/orders/${id}/status`, { status: newStatus }, {
+      await axios.patch(`http://51.21.198.228/orders/${id}/status`, { status: newStatus }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchOrders();
@@ -61,7 +61,7 @@ export default function Orders() {
           <div className="flex gap-sm w-full md:w-auto">
             <div className="relative flex-1 md:w-64">
               <span className="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-outline">search</span>
-              <input className="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search orders..." type="text"/>
+              <input className="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search orders..." type="text" />
             </div>
             <button className="bg-primary-container text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center gap-sm whitespace-nowrap">
               <span className="material-symbols-outlined text-[18px]">download</span>
@@ -69,7 +69,7 @@ export default function Orders() {
             </button>
           </div>
         </div>
-        
+
         {/* KPI Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md mb-xl">
           {/* Total Orders */}
@@ -86,7 +86,7 @@ export default function Orders() {
               <span className="font-body-sm text-body-sm"><span className="text-green-600 font-medium">+12%</span> from last week</span>
             </div>
           </div>
-          
+
           {/* Revenue Today */}
           <div className="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant/30 flex flex-col gap-sm">
             <div className="flex justify-between items-start">
@@ -101,7 +101,7 @@ export default function Orders() {
               <span className="font-body-sm text-body-sm"><span className="text-green-600 font-medium">+8%</span> from yesterday</span>
             </div>
           </div>
-          
+
           {/* Pending */}
           <div className="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant/30 flex flex-col gap-sm">
             <div className="flex justify-between items-start">
@@ -116,7 +116,7 @@ export default function Orders() {
               <span className="font-body-sm text-body-sm">Requires attention</span>
             </div>
           </div>
-          
+
           {/* Shipped */}
           <div className="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant/30 flex flex-col gap-sm">
             <div className="flex justify-between items-start">
@@ -132,26 +132,25 @@ export default function Orders() {
             </div>
           </div>
         </div>
-        
+
         {/* Order Table Section */}
         <div className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
           {/* Status Filter Tabs */}
           <div className="flex border-b border-outline-variant/50 overflow-x-auto no-scrollbar">
             {['all', 'pending', 'shipped', 'delivered', 'cancelled'].map(status => (
-              <button 
+              <button
                 key={status}
                 onClick={() => setFilter(status)}
-                className={`px-md py-sm font-label-md text-label-md capitalize whitespace-nowrap transition-colors ${
-                  filter === status 
-                    ? 'text-primary border-b-2 border-primary' 
+                className={`px-md py-sm font-label-md text-label-md capitalize whitespace-nowrap transition-colors ${filter === status
+                    ? 'text-primary border-b-2 border-primary'
                     : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'
-                }`}
+                  }`}
               >
                 {status === 'all' ? 'All Orders' : status}
               </button>
             ))}
           </div>
-          
+
           {/* Table */}
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
@@ -174,7 +173,7 @@ export default function Orders() {
                 {!loading && !error && filteredOrders.length === 0 && (
                   <tr><td colSpan="5" className="text-center py-8">No orders found.</td></tr>
                 )}
-                
+
                 {filteredOrders.map((order) => (
                   <tr key={order.id} className="hover:bg-surface-container-low transition-colors">
                     <td className="py-md px-md font-medium text-on-surface">#ORD-{order.id}</td>
@@ -189,7 +188,7 @@ export default function Orders() {
                     </td>
                     <td className="py-md px-md text-right">
                       {order.status === 'pending' && (
-                         <button onClick={() => updateStatus(order.id, 'processing')} className="text-primary hover:text-primary-container font-label-md text-label-md transition-colors mr-2">Process</button>
+                        <button onClick={() => updateStatus(order.id, 'processing')} className="text-primary hover:text-primary-container font-label-md text-label-md transition-colors mr-2">Process</button>
                       )}
                       <button className="text-primary hover:text-primary-container font-label-md text-label-md transition-colors">View</button>
                     </td>

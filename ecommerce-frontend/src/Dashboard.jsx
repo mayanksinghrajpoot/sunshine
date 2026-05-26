@@ -15,13 +15,13 @@ export default function Dashboard() {
     try {
       const token = localStorage.getItem('token');
       const headers = { Authorization: `Bearer ${token}` };
-      
+
       const [prodRes, orderRes, usersRes] = await Promise.all([
-        axios.get('http://127.0.0.1:8000/products/?limit=1', { headers }),
-        axios.get('http://127.0.0.1:8000/orders/?limit=1', { headers }),
-        axios.get('http://127.0.0.1:8000/users/?limit=1', { headers })
+        axios.get('http://51.21.198.228/products/?limit=1', { headers }),
+        axios.get('http://51.21.198.228/orders/?limit=1', { headers }),
+        axios.get('http://51.21.198.228/users/?limit=1', { headers })
       ]);
-      
+
       setStats({
         products: prodRes.data.total,
         orders: orderRes.data.total,
